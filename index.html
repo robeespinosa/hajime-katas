@@ -195,7 +195,8 @@ if(all&&S.last!=TD){S.streak=S.last==prevT()?S.streak+1:1;S.last=TD;save()}
 const nb=BD.map((b,i)=>i).filter(i=>BD[i][1]()&&!S.bg.includes(i));S.bg=[...S.bg,...nb];save();snd.win();if(nb.length)setTimeout(snd.bd,1900);const o=document.createElement("div");o.className="osu";o.textContent="OSU!";document.body.append(o);setTimeout(()=>o.remove(),900);
 for(let i=0;i<40;i++){const c=document.createElement("i");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=["#FF1A00","#000","#fff"][i%3];c.style.animationDelay=Math.random()*.5+"s";document.body.append(c);setTimeout(()=>c.remove(),2500)}
 $("#ses").innerHTML=`<div class="win" style="background-image:url(${IMG.spl})"><h1 style="font-size:clamp(70px,20vw,140px);text-shadow:0 4px 30px #000">+${gain} XP</h1><p style="margin:10px 0">${Q.length} kata${Q.length>1?"s":""} completada${Q.length>1?"s":""}${all?` · racha 🔥 ${S.streak}`:""}</p>${nb.map(i=>`<div class="nb"><img src="${IMG.bd[i]}" alt=""><br><b>Nueva insignia: ${BD[i][0]}</b></div>`).join("")}<button class="cta red" onclick="closeS()">Seguir</button></div>`}
-function closeS(){$("#ses").style.display="none";show(cur)}
+function closeS(){ycmd("pauseVideo");$("#ses").innerHTML="";$("#ses").style.display="none";show(cur)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)ycmd("pauseVideo")});
 function notif(){try{Notification.requestPermission().then(p=>{S.notif=p=="granted";save();show("perfil");if(S.notif)new Notification("Osu! Avisos activados",{body:"Te recordaré tu entreno a las "+S.rem})})}catch(e){}}
 setInterval(()=>{try{const n=new Date(),[h,m]=S.rem.split(":");if(S.notif&&!rest(n)&&n.getHours()==+h&&n.getMinutes()==+m&&!(S.done[TD]||[]).length)new Notification("¡Osu! Te toca entrenar",{body:"Tu racha está en juego 🔥"})}catch(e){}},60000);
 boot();

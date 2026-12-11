@@ -117,7 +117,7 @@ const BELTS=[["Shiro Obi","#fff"],["Orenji Obi","#ff8a00"],["Ao Obi","#1e5bd8"],
 const EX=b=>b==3?["t1","t2","t3","p1","p2","p3","p4","p5","ya","te"]:K.map(k=>k.id);
 let U=null,S=def(),LB=3;
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
-const save=()=>{try{if(U)localStorage.setItem("hj_"+U.n.toLowerCase(),JSON.stringify({...S,name:U.n,pin:U.pin,catch(e){}if(U)cloudSave()};
+const save=()=>{try{if(U)localStorage.setItem("hj_"+U.n.toLowerCase(),JSON.stringify({...S,name:U.n,pin:U.pin,belt:U.b}))}catch(e){}if(U)cloudSave()};
 const SBU="https://adhaoreagagtezibtvsi.supabase.co",SBK="sb_publishable_J1kTAJd9F1j_vsDC-4Vv9A_fr8RiXZ1";let SB_S=null,QS=0,cT;
 const slug=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"")||"alumno";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
